@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Base Styles === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #060911;
+  color: #e5e7eb;
+  overflow-x: hidden;
+}
+
+/* === Scrollbar Styles === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* === Custom Utilities === */
+@layer utilities {
+  .glass-card {
+    @apply bg-cyber-card/80 backdrop-blur-xl border border-cyber-border/50 rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-cyber-accent/30 hover:shadow-lg hover:shadow-cyber-accent/5;
+  }
+
+  .glow-border {
+    @apply border border-cyber-accent/20 shadow-[0_0_15px_rgba(6,182,212,0.1)];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+
+  .status-online {
+    @apply status-dot bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.6)];
+  }
+
+  .status-offline {
+    @apply status-dot bg-red-400 shadow-[0_0_6px_rgba(239,68,68,0.6)];
+  }
+
+  .threat-critical {
+    @apply text-red-400 bg-red-400/10 border-red-400/20;
+  }
+
+  .threat-high {
+    @apply text-orange-400 bg-orange-400/10 border-orange-400/20;
+  }
+
+  .threat-medium {
+    @apply text-yellow-400 bg-yellow-400/10 border-yellow-400/20;
+  }
+
+  .threat-low {
+    @apply text-emerald-400 bg-emerald-400/10 border-emerald-400/20;
+  }
+}
+
+/* === Animations === */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+/* === Heatmap cell colors === */
+.heatmap-0 { background-color: rgba(6, 182, 212, 0.05); }
+.heatmap-1 { background-color: rgba(6, 182, 212, 0.15); }
+.heatmap-2 { background-color: rgba(6, 182, 212, 0.3); }
+.heatmap-3 { background-color: rgba(245, 158, 11, 0.3); }
+.heatmap-4 { background-color: rgba(245, 158, 11, 0.5); }
+.heatmap-5 { background-color: rgba(239, 68, 68, 0.4); }
+.heatmap-6 { background-color: rgba(239, 68, 68, 0.7); }
+
+/* === Chart.js overrides === */
+canvas {
+  max-width: 100%;
+}
